@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack Pro - Workout Logger</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">FitTrack Pro</div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+                <li><a href="#workouts" class="nav-link">Workouts</a></li>
+                <li><a href="#progress" class="nav-link">Progress</a></li>
+                <li><a href="#settings" class="nav-link">Settings</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Track Your Fitness Journey</h1>
+            <p class="hero-subtitle">Professional workout logging and progress tracking</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Stats Section -->
+        <section id="dashboard" class="stats-section">
+            <h2 class="section-title">Performance Overview</h2>
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-label">Total Workouts</span>
+                    </div>
+                    <div class="stat-number" id="totalWorkouts">0</div>
+                    <div class="stat-trend">All time</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-label">Total Reps</span>
+                    </div>
+                    <div class="stat-number" id="totalExercises">0</div>
+                    <div class="stat-trend">Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-label">This Week</span>
+                    </div>
+                    <div class="stat-number" id="thisWeek">0</div>
+                    <div class="stat-trend">Last 7 days</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-label">Total Volume</span>
+                    </div>
+                    <div class="stat-number" id="totalVolume">0</div>
+                    <div class="stat-trend">kg lifted</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add Workout Form -->
+        <section class="form-section">
+            <h2 class="section-title">Log New Workout</h2>
+            <div class="form-container">
+                <form id="workoutForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="exerciseName">Exercise Name</label>
+                            <input type="text" id="exerciseName" placeholder="e.g., Bench Press" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category" required>
+                                <option value="">Select Category</option>
+                                <option value="Chest">Chest</option>
+                                <option value="Back">Back</option>
+                                <option value="Legs">Legs</option>
+                                <option value="Arms">Arms</option>
+                                <option value="Shoulders">Shoulders</option>
+                                <option value="Cardio">Cardio</option>
+                                <option value="Core">Core</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="sets">Sets</label>
+                            <input type="number" id="sets" placeholder="3" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reps">Reps</label>
+                            <input type="number" id="reps" placeholder="12" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="weight">Weight (kg)</label>
+                            <input type="number" id="weight" placeholder="50" min="0" step="0.5">
+                        </div>
+                        <div class="form-group">
+                            <label for="workoutDate">Date</label>
+                            <input type="date" id="workoutDate" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Notes (Optional)</label>
+                        <textarea id="notes" placeholder="Add any notes about this workout..." rows="3"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <span id="btnText">Add Workout</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Filter and Search -->
+        <section id="workouts" class="controls-section">
+            <div class="controls">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search exercises...">
+                </div>
+                <div class="filter-box">
+                    <select id="filterCategory">
+                        <option value="all">All Categories</option>
+                        <option value="Chest">Chest</option>
+                        <option value="Back">Back</option>
+                        <option value="Legs">Legs</option>
+                        <option value="Arms">Arms</option>
+                        <option value="Shoulders">Shoulders</option>
+                        <option value="Cardio">Cardio</option>
+                        <option value="Core">Core</option>
+                    </select>
+                </div>
+                <button class="btn btn-export" id="exportBtn">Export Data</button>
+            </div>
+        </section>
+
+        <!-- Workouts List -->
+        <section class="workouts-section">
+            <div class="section-header">
+                <h2 class="section-title">Your Workouts</h2>
+                <button class="btn btn-danger" id="clearAll">Clear All</button>
+            </div>
+            <div id="workoutsList" class="workouts-list">
+                <div class="empty-state">
+                    <div class="empty-icon">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                        </svg>
+                    </div>
+                    <p>No workouts logged yet. Start tracking your progress!</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 FitTrack Pro. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
